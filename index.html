@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>A Special Game for Nuria 💕</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Welcome Screen -->
+    <div id="welcome-screen" class="screen active">
+        <div class="welcome-content">
+            <div class="hearts-decoration">
+                <span class="heart">♥</span>
+                <span class="heart">♥</span>
+                <span class="heart">♥</span>
+            </div>
+            <h1 class="welcome-title">Welcome to our date</h1>
+            <p class="welcome-subtitle">Three games made with love</p>
+            <p class="welcome-description">
+                🧩 First, a <strong>crossword puzzle</strong> with famous Catalans<br>
+                🎮 Then, challenge me to <strong>Connect 4</strong><br>
+                🍕 Finally, <strong>Food Tournament</strong> - crown the King of Foods!<br><br>
+                Take your time, enjoy the music, and have fun! 🎵
+            </p>
+            <button id="spotify-btn" class="spotify-button" onclick="openSpotify()">
+                <svg class="spotify-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                </svg>
+                Play Our Playlist
+            </button>
+            <button id="start-btn" class="start-button" onclick="startGame()">
+                Begin the Adventure
+            </button>
+        </div>
+        <div class="floating-elements">
+            <div class="floating-heart" style="--delay: 0s; --x: 10%;">♥</div>
+            <div class="floating-heart" style="--delay: 1s; --x: 25%;">♥</div>
+            <div class="floating-heart" style="--delay: 2s; --x: 75%;">♥</div>
+            <div class="floating-heart" style="--delay: 3s; --x: 90%;">♥</div>
+        </div>
+    </div>
+
+    <!-- Crossword Game Screen -->
+    <div id="game-screen" class="screen">
+        <header class="game-header">
+            <h1 class="game-title">Famous Catalans</h1>
+            <div class="header-actions">
+                <nav class="game-nav">
+                    <button class="nav-btn active" onclick="goToGame('crossword')" title="Crossword">🧩</button>
+                    <button class="nav-btn" onclick="goToGame('connect4')" title="Connect 4">🎮</button>
+                    <button class="nav-btn" onclick="goToGame('food')" title="Food Tournament">🍕</button>
+                    <button class="nav-btn finish" onclick="goToFinish()" title="Finish">💕</button>
+                </nav>
+                <button class="icon-button" onclick="openSpotify()" title="Play Music">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                    </svg>
+                </button>
+                <button class="icon-button" onclick="showHint()" title="Get a Hint">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                        <line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <main class="game-main">
+            <div class="crossword-container">
+                <div id="crossword-grid" class="crossword-grid">
+                    <!-- Grid will be generated by JavaScript -->
+                </div>
+            </div>
+
+            <aside class="clues-panel">
+                <div class="clues-section">
+                    <h2 class="clues-title">Across →</h2>
+                    <ul id="across-clues" class="clues-list">
+                        <!-- Clues will be generated by JavaScript -->
+                    </ul>
+                </div>
+                <div class="clues-section">
+                    <h2 class="clues-title">Down ↓</h2>
+                    <ul id="down-clues" class="clues-list">
+                        <!-- Clues will be generated by JavaScript -->
+                    </ul>
+                </div>
+            </aside>
+        </main>
+
+        <div class="progress-bar">
+            <div id="progress-fill" class="progress-fill"></div>
+        </div>
+    </div>
+
+    <!-- Crossword Complete - Transition to Connect 4 -->
+    <div id="crossword-complete-screen" class="screen">
+        <div class="transition-content">
+            <div class="success-icon">🎉</div>
+            <h1 class="transition-title">Amazing!</h1>
+            <p class="transition-subtitle">You completed the crossword puzzle!</p>
+            <p class="transition-description">
+                Now it's time for round 2...<br>
+                Let's play <strong>Connect 4</strong>! 🎮
+            </p>
+            <div class="transition-players">
+                <div class="player-preview nuria">
+                    <span class="player-disc"></span>
+                    <span class="player-name">Nuria</span>
+                </div>
+                <span class="vs-text">VS</span>
+                <div class="player-preview cam">
+                    <span class="player-disc"></span>
+                    <span class="player-name">Camo</span>
+                </div>
+            </div>
+            <button class="start-button" onclick="startConnect4()">
+                Let's Play! 🎯
+            </button>
+        </div>
+    </div>
+
+    <!-- Connect 4 Game Screen -->
+    <div id="connect4-screen" class="screen">
+        <header class="game-header">
+            <h1 class="game-title">Connect 4</h1>
+            <div class="header-actions">
+                <nav class="game-nav">
+                    <button class="nav-btn" onclick="goToGame('crossword')" title="Crossword">🧩</button>
+                    <button class="nav-btn active" onclick="goToGame('connect4')" title="Connect 4">🎮</button>
+                    <button class="nav-btn" onclick="goToGame('food')" title="Food Tournament">🍕</button>
+                    <button class="nav-btn finish" onclick="goToFinish()" title="Finish">💕</button>
+                </nav>
+                <button class="icon-button" onclick="openSpotify()" title="Play Music">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <main class="connect4-main">
+            <div id="turn-indicator" class="turn-indicator nuria">
+                <span>💕 Nuria's turn 💕</span>
+            </div>
+            
+            <div id="connect4-board" class="connect4-board">
+                <!-- Board will be generated by JavaScript -->
+            </div>
+            
+            <div class="connect4-instructions">
+                <p>Tap a column to drop your disc. Get 4 in a row to win!</p>
+            </div>
+        </main>
+
+        <!-- Victory Overlay -->
+        <div id="connect4-victory" class="connect4-victory-overlay">
+            <div class="victory-content">
+                <h1 id="connect4-winner-message" class="victory-title">🎉 Winner! 🎉</h1>
+                <div class="victory-buttons">
+                    <button class="secondary-button" onclick="resetConnect4()">
+                        Play Again
+                    </button>
+                    <button class="start-button" onclick="finishGames()">
+                        Continue 💕
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Connect 4 Complete - Transition to Food Tournament -->
+    <div id="connect4-complete-screen" class="screen">
+        <div class="transition-content">
+            <div class="success-icon">🎮</div>
+            <h1 class="transition-title">Great game!</h1>
+            <p class="transition-subtitle">That was so much fun!</p>
+            <p class="transition-description">
+                Now for the final challenge...<br>
+                <strong>Food Tournament!</strong> 🍕👑<br><br>
+                <em>Pick your favorite food until one becomes THE KING!</em>
+            </p>
+            <button class="start-button" onclick="startFoodTournament()">
+                Let's Eat! 🍴
+            </button>
+        </div>
+    </div>
+
+    <!-- Food Tournament Game Screen -->
+    <div id="food-screen" class="screen">
+        <header class="game-header">
+            <h1 class="game-title">Food Tournament</h1>
+            <div class="header-actions">
+                <nav class="game-nav">
+                    <button class="nav-btn" onclick="goToGame('crossword')" title="Crossword">🧩</button>
+                    <button class="nav-btn" onclick="goToGame('connect4')" title="Connect 4">🎮</button>
+                    <button class="nav-btn active" onclick="goToGame('food')" title="Food Tournament">🍕</button>
+                    <button class="nav-btn finish" onclick="goToFinish()" title="Finish">💕</button>
+                </nav>
+                <button class="icon-button" onclick="openSpotify()" title="Play Music">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <main class="food-main">
+            <div class="tournament-header">
+                <h2 id="round-info" class="round-title">Round of 32</h2>
+                <p class="tournament-question">Which one do you prefer? 🤔</p>
+                <p id="remaining-count" class="remaining-count">32 foods remaining</p>
+            </div>
+            
+            <div class="food-matchup">
+                <div id="food1-card" class="food-card">
+                    <!-- Food 1 will be rendered here -->
+                </div>
+                
+                <div class="vs-badge">VS</div>
+                
+                <div id="food2-card" class="food-card">
+                    <!-- Food 2 will be rendered here -->
+                </div>
+            </div>
+            
+            <div id="food-effects" class="food-effects"></div>
+        </main>
+
+        <div class="progress-bar">
+            <div id="food-progress" class="progress-fill"></div>
+        </div>
+
+        <!-- Food Winner Overlay -->
+        <div id="food-winner-overlay" class="food-winner-overlay">
+            <div class="food-winner-content">
+                <div class="crown-icon">👑</div>
+                <h1 class="winner-title">THE KING OF FOODS!</h1>
+                <div class="winner-showcase">
+                    <img id="winner-food-image" class="winner-image" src="" alt="">
+                    <div class="winner-details">
+                        <span id="winner-food-emoji" class="winner-emoji">🍕</span>
+                        <span id="winner-food-name" class="winner-name">Pizza</span>
+                    </div>
+                </div>
+                <p class="winner-message">Your ultimate favorite food! 👑</p>
+                <div class="winner-buttons">
+                    <button class="secondary-button" onclick="restartFoodTournament()">
+                        Play Again 🔄
+                    </button>
+                    <button class="start-button" onclick="endAllGames()">
+                        Finish Our Date 💕
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Final Celebration Screen -->
+    <div id="celebration-screen" class="screen">
+        <div class="celebration-content">
+            <div class="fireworks">
+                <div class="firework"></div>
+                <div class="firework"></div>
+                <div class="firework"></div>
+            </div>
+            <div class="celebration-message">
+                <div class="heart-burst">
+                    <span class="big-heart">❤️</span>
+                </div>
+                <h1 class="celebration-title">Camo t'estima</h1>
+                <p class="celebration-subtitle">Thanks for playing with me!</p>
+                <p class="celebration-note">This was just the beginning of our date... 💕</p>
+                <div class="celebration-hearts">
+                    ♥ ♥ ♥ ♥ ♥
+                </div>
+                <button class="secondary-button" onclick="goToGame('crossword')" style="margin-top: 2rem;">
+                    ← Back to Games
+                </button>
+            </div>
+        </div>
+        <div id="confetti-container" class="confetti-container"></div>
+    </div>
+
+    <script src="js/crossword-data.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/connect4.js"></script>
+    <script src="js/food-tournament.js"></script>
+</body>
+</html>
